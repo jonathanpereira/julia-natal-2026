@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roteiro · Caça ao tesouro da Júlia</title>
+<meta name="claude:search" content="Roteiro de um caça ao tesouro de Natal: o jogo 8-bit rodando numa moldura de celular e, ao lado, a lista das etapas digitais e físicas. Clicar numa etapa abre aquela tela do jogo. Página de bastidores para testar e revisar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bastidores, prático e carinhoso
+   IDEA: o manual do cartucho, com o jogo ao lado
+   PICTURE: o jogo de verdade rodando dentro de um celular
+   COLOUR and TYPE: areia de Morro, mar verde-azulado, coral do pôr do sol; Press Start 2P + Pixelify Sans
+   LAYOUT: celular à esquerda, roteiro clicável à direita; empilha no celular */
+:root{color-scheme:light dark;--bg:light-dark(#f4e4c1,#1b1310);--ink:light-dark(#2b1a12,#f4e4c1);--sea:light-dark(#17706f,#3fb3a8);--sun:light-dark(#e2502f,#ff7a52);--card:light-dark(#fff6e2,#2a1e18);--line:light-dark(#2b1a12,#f4e4c1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1240px;margin:auto;padding:clamp(22px,4vw,44px) max(5vw,16px) 6px}
+.top h1{font:clamp(18px,3.2vw,30px)/1.3 "Press Start 2P",monospace;margin:0 0 12px;text-wrap:balance}
+.top p{margin:0;max-width:62ch}
+.top a{color:inherit}
+</style>
+<header class="top">
+  <h1>Caça ao tesouro da Júlia</h1>
+  <p>Bastidores do jogo. Clique numa etapa pra abrir aquela tela no celular ao lado. O jogo de verdade, sem o roteiro, fica em <a href="index.html">index.html</a>.</p>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;max-width:1240px;margin:auto;padding:18px max(5vw,16px) 56px}
+.bezel{width:min(380px,calc(100vw - 32px));padding:10px;background:#120c0a;border-radius:30px;box-shadow:0 0 0 2px var(--line),12px 12px 0 var(--sea)}
+.bezel iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:20px;background:#07061a}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr);justify-items:center}}
+.rot{width:100%;max-width:560px}
+.rot h2{font:clamp(14px,1.8vw,17px)/1.5 "Press Start 2P",monospace;margin:4px 0 16px}
+.rot ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rot li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:12px 14px;border:2px solid var(--line);background:var(--card)}
+.rot li.real{background:transparent;border-style:dashed}
+.rot li.on{box-shadow:6px 6px 0 var(--sun)}
+.rot .n{font:13px "Press Start 2P",monospace;width:44px;height:44px;display:grid;place-items:center;background:var(--sea);color:#fff}
+.rot li.real .n{background:transparent;color:var(--ink);border:2px dashed var(--line)}
+.rot .go{all:unset;cursor:pointer;display:block;width:100%}
+.rot .go:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.rot b{display:block;font-weight:600;font-size:18px;line-height:1.3}
+.rot small{display:block;font-size:16px;line-height:1.4;opacity:.85;margin-top:2px}
+.rot code{font-size:15px}
+.rot .tag{display:inline-block;font-size:13px;border:1.5px solid var(--line);padding:0 6px;margin-left:6px;vertical-align:2px}
+.rot .note{margin:18px 0 0;font-size:15px;opacity:.85}
+</style>
+<main class="main">
+  <div class="bezel"><iframe id="game" src="index.html#inicio" title="Jogo" allow="autoplay; fullscreen"></iframe></div>
+  <section class="rot" aria-labelledby="rh">
+    <h2 id="rh">Roteiro</h2>
+    <ol id="steps"></ol>
+    <p class="note">Perguntas, nomes e o código da mãe (2512) ainda são de exemplo. A localização e as músicas já são as de verdade.</p>
+  </section>
+</main>
+
+<script>
+{
+const STEPS=[
+  {real:1,t:'Cartão cifrado',d:'"Jonathan → J, Caneta → eta…": as sílabas formam o endereço do jogo.'},
+  {h:'inicio',s:['boot','title'],t:'Tela inicial',d:'Um presente pulando; o toque abre a Júlia em 8-bit, de casaco e cachecol, com neve e "Let It Snow" em 8-bit em loop.'},
+  {h:'quiz',s:['quiz'],t:'Quem Quer Ser Milionária?',d:'5 perguntas sobre família, amigos e você, com a trilha do programa em 8-bit. Se errar, tenta de novo. Tem 50:50 e "ligar pro Jonathan".'},
+  {h:'mapa',s:['map'],t:'O mapa',d:'Quando passa no quiz, ela recebe a localização da próxima pista.'},
+  {real:1,t:'A preguiça na árvore',d:'Pendurada num galho, com um QR code que abre a tela da canção (endereço terminado em #cancao).'},
+  {h:'cancao',s:['song'],t:'A canção',d:'Ela toca a música no player e canta com a mãe. Se a mãe aprovar, dá o código que libera a próxima fase.'},
+  {h:'corrida',s:['runintro','run'],t:'Corrida em Morro',d:'Do farol, no pôr do sol, escadaria abaixo pelo mato, desviando dos cocôs e pegando rolos de papel.'},
+  {h:'final',s:['end'],t:'O banheiro',d:'Chegou a tempo! O prêmio é uma Coca-Cola gelada.'}];
+const el=document.getElementById('steps'),fr=document.getElementById('game');
+el.innerHTML=STEPS.map((s,i)=>`<li class="${s.real?'real':''}"><span class="n">${i+1}</span>${s.real?`<div><b>${s.t}<span class="tag">na vida real</span></b><small>${s.d}</small></div>`:`<button class="go" data-h="${s.h}"><b>${s.t}</b><small>${s.d}</small></button>`}</li>`).join('');
+el.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;
+  try{const w=fr.contentWindow;if(w.location.hash==='#'+b.dataset.h)w.location.reload();else w.location.hash=b.dataset.h}catch(err){fr.src='index.html#'+b.dataset.h}
+  if(innerWidth<760)fr.scrollIntoView({behavior:'smooth',block:'center'})});
+addEventListener('message',e=>{const sc=e.data&&e.data.julia;if(!sc)return;[...el.children].forEach((li,i)=>li.classList.toggle('on',!!(STEPS[i].s&&STEPS[i].s.includes(sc))))});
+}
+</script>
+</body>
+</html>

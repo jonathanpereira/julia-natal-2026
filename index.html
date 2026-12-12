@@ -3,38 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07061a">
 <title>Caça ao tesouro da Júlia</title>
-<meta name="claude:search" content="Protótipo jogável de um caça ao tesouro de Natal em estilo 8-bit, dentro de uma moldura de celular. Tem tela inicial com personagem em pixel art e neve, um quiz no estilo show do milhão, um mapa do tesouro, uma missão musical com teclado de código e um jogo de corrida na praia desviando de obstáculos até um banheiro. Ao lado, o roteiro clicável com as etapas digitais e físicas.">
+<meta name="claude:search" content="Jogo de Natal em estilo 8-bit para celular: um caça ao tesouro com tela inicial com neve, quiz no estilo show do milhão, mapa do tesouro, missão musical com player e teclado de código, e uma corrida descendo a escadaria de um farol até um banheiro na praia. Pixel art, chiptune, tela cheia.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: brincalhão e carinhoso, um presente feito à mão
-   IDEA: um cartucho de videogame com o manual do caça ao tesouro ao lado
-   PICTURE: o próprio jogo rodando dentro de um celular
-   COLOUR and TYPE: areia de Morro, mar verde-azulado, coral do pôr do sol; Press Start 2P + Pixelify Sans
-   LAYOUT: celular à esquerda, roteiro clicável à direita; empilha no celular */
-:root{color-scheme:light dark;--bg:light-dark(#f4e4c1,#1b1310);--ink:light-dark(#2b1a12,#f4e4c1);--sea:light-dark(#17706f,#3fb3a8);--sun:light-dark(#e2502f,#ff7a52);--card:light-dark(#fff6e2,#2a1e18);--line:light-dark(#2b1a12,#f4e4c1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   IDEA: um cartucho de videogame de Natal
+   PICTURE: o próprio jogo, ocupando a tela do celular
+   COLOUR and TYPE: noite de neve, pôr do sol de Morro; Press Start 2P + Pixelify Sans
+   LAYOUT: tela cheia no celular; no computador, centralizado em 9:16 */
+:root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+html,body{height:100%}
+body{margin:0;background:#07061a;color:#fff;font:17px/1.5 "Pixelify Sans",system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-.top{max-width:1240px;margin:auto;padding:clamp(22px,4vw,44px) max(5vw,16px) 6px}
-.top h1{font:clamp(18px,3.2vw,30px)/1.3 "Press Start 2P",monospace;margin:0 0 12px;text-wrap:balance}
-.top p{margin:0;max-width:62ch}
-</style>
-<header class="top">
-  <h1>Caça ao tesouro da Júlia</h1>
-  <p>Protótipo das telas. Dá pra jogar do começo ao fim tocando no celular, ou pular direto pra uma etapa pelo roteiro.</p>
-</header>
 
 <style>
-.main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;max-width:1240px;margin:auto;padding:18px max(5vw,16px) 56px}
-.bezel{width:min(380px,calc(100vw - 32px));padding:10px;background:#120c0a;border-radius:30px;box-shadow:0 0 0 2px var(--line),12px 12px 0 var(--sea)}
-.screen{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;container-type:inline-size;touch-action:none;user-select:none;-webkit-user-select:none}
+.screen{position:relative;width:min(100vw,calc(100dvh * 9 / 16));aspect-ratio:9/16;overflow:hidden;background:#000;container-type:inline-size;touch-action:none;user-select:none;-webkit-user-select:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #ui{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none;color:#fff;font-family:"Press Start 2P",monospace}
 #ui button,#ui a{pointer-events:auto}
@@ -52,7 +42,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Pixelify Sans
 #ui :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .blink{animation:bl 1.1s steps(2,start) infinite}@keyframes bl{50%{opacity:.3}}
 .card{background:rgba(22,12,30,.86);border:.8cqw solid #fff;padding:4cqw;display:flex;flex-direction:column;gap:2.6cqw;box-shadow:1.2cqw 1.2cqw 0 #000}
-.proto{font:3.4cqw/1.3 "Pixelify Sans",sans-serif;color:#2a1a14;background:#fff3c4;border:.5cqw dashed #2a1a14;padding:1.4cqw 2.4cqw;text-align:center}
 .show{font-size:3.3cqw;line-height:1.4;text-align:center;color:#ffcf3a;text-shadow:.5cqw .5cqw 0 #000}
 .qh{display:flex;justify-content:space-between;gap:2cqw;font-size:2.9cqw;color:#c9d4ff}
 .lad{display:flex;gap:1.4cqw}.lad i{flex:1;height:2cqw;background:#24246a;border:.4cqw solid #8fb4ff}
@@ -83,36 +72,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Pixelify Sans
 .tapall{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:4cqw;padding:22cqw 5cqw 16cqw;background:none;border:0;color:#fff;font-family:inherit;cursor:pointer}
 .mute{position:absolute;top:2cqw;right:2cqw;z-index:2;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}.mute svg{width:max(24px,7cqw);height:max(24px,7cqw);filter:drop-shadow(.5cqw .5cqw 0 #000)}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-2cqw)}75%{transform:translateX(2cqw)}}
-@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr);justify-items:center}}
+@media (min-aspect-ratio:10/16){.screen{border-radius:18px;box-shadow:0 0 0 2px #2a2458}}
 </style>
-<main class="main">
-  <div class="bezel"><div class="screen" id="screen">
-    <canvas id="cv" width="180" height="320" aria-hidden="true"></canvas>
-    <div id="ui" aria-live="polite"></div>
-  </div></div>
-
-<style>
-.rot{width:100%;max-width:560px}
-.rot h2{font:clamp(14px,1.8vw,17px)/1.5 "Press Start 2P",monospace;margin:4px 0 16px}
-.rot ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.rot li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:12px 14px;border:2px solid var(--line);background:var(--card)}
-.rot li.real{background:transparent;border-style:dashed}
-.rot li.on{box-shadow:6px 6px 0 var(--sun)}
-.rot .n{font:13px "Press Start 2P",monospace;width:44px;height:44px;display:grid;place-items:center;background:var(--sea);color:#fff}
-.rot li.real .n{background:transparent;color:var(--ink);border:2px dashed var(--line)}
-.rot .go{all:unset;cursor:pointer;display:block;width:100%}
-.rot .go:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
-.rot b{display:block;font-weight:600;font-size:18px;line-height:1.3}
-.rot small{display:block;font-size:16px;line-height:1.4;opacity:.85;margin-top:2px}
-.rot .tag{display:inline-block;font-size:13px;border:1.5px solid var(--line);padding:0 6px;margin-left:6px;vertical-align:2px}
-.rot .note{margin:18px 0 0;font-size:15px;opacity:.85}
-</style>
-  <section class="rot" aria-labelledby="rh">
-    <h2 id="rh">Roteiro</h2>
-    <ol id="steps"></ol>
-    <p class="note">Perguntas, nomes e o código da mãe (2512) são de exemplo. A localização e a música já são as de verdade. Os textos estão em português e trocam fácil pra alemão.</p>
-  </section>
-</main>
+<div class="screen" id="screen">
+  <canvas id="cv" width="180" height="320" aria-hidden="true"></canvas>
+  <div id="ui" aria-live="polite"></div>
+</div>
 
 <script>
 {
@@ -129,16 +94,6 @@ const CFG={
   mapUrl:'https://www.google.com/maps/search/?api=1&query=51.629917,11.839722',
   song:'cancao.mp3'
 };
-const STEPS=[
-  {real:1,t:'Cartão cifrado',d:'"Jonathan → J, Caneta → eta…": as sílabas formam o endereço do jogo.'},
-  {s:'boot',t:'Tela inicial',d:'A Júlia em 8-bit, de casaco e cachecol, com neve caindo e "Let It Snow" em 8-bit tocando em loop.'},
-  {s:'quiz',t:'Quem Quer Ser Milionária?',d:'5 perguntas sobre família, amigos e você. Se errar, tenta de novo. Tem 50:50 e "ligar pro Jonathan".'},
-  {s:'map',t:'O mapa',d:'Quando passa no quiz, ela recebe a localização da próxima pista.'},
-  {real:1,t:'A preguiça na árvore',d:'Pendurada num galho, com um QR code que abre a tela da canção.'},
-  {s:'song',t:'A canção',d:'Ela canta pra mãe com o refrão em alemão. A mãe dá o código que libera a próxima fase.'},
-  {s:'runintro',t:'Corrida em Morro',d:'Do farol, no pôr do sol, escadaria abaixo pelo mato, desviando dos cocôs e pegando rolos de papel.'},
-  {s:'end',t:'O banheiro',d:'Chegou a tempo! O prêmio é uma Coca-Cola gelada.'}];
-const STEP_OF={boot:1,title:1,quiz:2,map:3,song:5,runintro:6,run:6,end:7};
 
 const C=document.getElementById('cv'),X=C.getContext('2d'),ui=document.getElementById('ui'),screenEl=document.getElementById('screen');
 X.imageSmoothingEnabled=false;
@@ -404,7 +359,7 @@ function renderUI(){
     <div class="msg"></div>
     <div class="lifes"><button class="life" data-l="half" ${Q.used?'disabled':''}>50:50</button><button class="life" data-l="call">LIGAR PRO JONATHAN</button></div></div>`}
   else if(scene==='map')h=`<div class="sc ink"><div class="ttl sm">FASE 2<br>O MAPA</div><div class="txt c">A próxima pista está pendurada numa árvore. Procure quem passa o dia inteiro dormindo.</div><div class="spacer"></div>
-    <a class="btn" href="${CFG.mapUrl}" target="_blank" rel="noopener">ABRIR LOCALIZAÇÃO</a><div class="txt c">Quando encontrar, escaneie o QR code com a câmera do celular.</div><div class="proto">Protótipo: pra seguir, clique em “A canção” no roteiro.</div></div>`;
+    <a class="btn" href="${CFG.mapUrl}" target="_blank" rel="noopener">ABRIR LOCALIZAÇÃO</a><div class="txt c">Quando encontrar, escaneie o QR code com a câmera do celular.</div></div>`;
   else if(scene==='song'&&!songStep)h=`<div class="sc"><div style="flex:0 0 60cqw"></div><div class="ttl sm">MISSÃO:<br>SOLTE A VOZ</div>
     <ol class="steps txt"><li>Toque a música.</li><li>Cante com sua mãe.</li><li>Se ela aprovar, você ganha o código para a próxima etapa.</li></ol><div class="spacer"></div>
     <div class="player"><button class="pp" data-pp aria-label="${SONG.paused?'Tocar':'Pausar'} a música">${ppIcon(!SONG.paused)}</button><div class="pbar" data-seek role="slider" aria-label="Posição da música"><i></i></div><span class="ptime">0:00</span></div><button class="btn alt" data-song>TENHO O CÓDIGO</button></div>`;
@@ -444,15 +399,14 @@ ui.addEventListener('click',e=>{const sk=e.target.closest('[data-seek]');if(sk){
   else if(b.dataset.k)key(b.dataset.k);
   else if(b.dataset.act==='retry'){newRun();renderUI()}});
 
-const stepsEl=document.getElementById('steps');
-stepsEl.innerHTML=STEPS.map((s,i)=>`<li class="${s.real?'real':''}" data-i="${i}"><span class="n">${i+1}</span>${s.real?`<div><b>${s.t}<span class="tag">na vida real</span></b><small>${s.d}</small></div>`:`<button class="go" data-s="${s.s}"><b>${s.t}</b><small>${s.d}</small></button>`}</li>`).join('');
-stepsEl.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;go(b.dataset.s);if(innerWidth<760)screenEl.scrollIntoView({behavior:'smooth',block:'center'})});
 function go(s){scene=s;conf=[];if(s!=='song')SONG.pause();s==='title'?playMusic():stopMusic();if(s!=='quiz')stopQuiz();
   if(s==='quiz')Object.assign(Q,{i:0,busy:0,used:0,won:0});
   if(s==='song'){songStep=0;code=''}
   if(s==='run'||s==='runintro')newRun();
   if(s==='end')confetti(100);
-  renderUI();const on=STEP_OF[s];[...stepsEl.children].forEach((li,i)=>li.classList.toggle('on',i===on))}
+  renderUI();
+  if(EMBED){try{parent.postMessage({julia:s},'*')}catch(e){}}
+  else if(SAVE.includes(s)){try{localStorage.setItem(KEY,s==='run'?'runintro':s)}catch(e){}}}
 
 const toX=e=>{const r=screenEl.getBoundingClientRect();return (e.clientX-r.left)/r.width*W};
 screenEl.addEventListener('pointerdown',e=>{if(scene==='run'&&R&&!R.over&&e.target===C){R.tx=toX(e);screenEl.setPointerCapture(e.pointerId)}});
@@ -461,7 +415,8 @@ addEventListener('keydown',e=>{if(scene!=='run')return;if(e.key==='ArrowLeft'){k
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft')keyL=0;if(e.key==='ArrowRight')keyR=0});
 
 const HASH={inicio:'boot',quiz:'quiz',mapa:'map',cancao:'song',corrida:'runintro',final:'end'};
-const fromHash=()=>go(HASH[location.hash.slice(1)]||'boot');
+const KEY='julia-natal-2026',SAVE=['map','song','runintro','run','end'],EMBED=window!==window.top;
+const fromHash=()=>{let s=HASH[location.hash.slice(1)];if(!s&&!EMBED){try{s=localStorage.getItem(KEY)}catch(e){}}go(SAVE.includes(s)||s==='quiz'?s:s||'boot')};
 addEventListener('hashchange',fromHash);fromHash();
 const t0=performance.now();let last=t0;
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
