@@ -38,6 +38,7 @@ body{margin:0;background:#07061a;color:#fff;font:17px/1.5 "Pixelify Sans",system
 .dim{opacity:.82}.gold{color:#ffcf3a}
 .btn{display:block;width:100%;text-align:center;text-decoration:none;font:3.5cqw/1.4 "Press Start 2P",monospace;color:#2a1a14;background:#ffcf3a;border:.8cqw solid #2a1a14;box-shadow:0 1.1cqw 0 #2a1a14;padding:3cqw;min-height:44px;cursor:pointer}
 .btn.alt{background:#7fe0d2}
+.btn:disabled{opacity:.3;filter:grayscale(1);cursor:default;box-shadow:none;transform:none}
 .btn:active,.keys button:active{transform:translateY(.9cqw);box-shadow:0 .2cqw 0 #2a1a14}
 #ui :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .blink{animation:bl 1.1s steps(2,start) infinite}@keyframes bl{50%{opacity:.3}}
@@ -90,7 +91,9 @@ const CFG={
     {q:'O que a Júlia precisou procurar com urgência em Morro?',a:['Protetor solar','Um banheiro','Um coco gelado','O Jonathan'],c:1,h:'Melhor não pensar muito nisso.'}],
   prizes:['100','1.000','10.000','100.000','1 MILHÃO DE'],
   code:'2512',
-  music:'musica.mp3',loop:14.222,quizMusic:'quiz.mp3',quizLoop:39.1836,
+  music:'musica2.mp3',loopA:14.7694,loop:14.7693,startDelay:10,
+  // Let It Snow: music:'musica.mp3',loopA:0,loop:14.222,
+  quizMusic:'quiz.mp3',quizLoop:39.1836,
   mapUrl:'https://www.google.com/maps/search/?api=1&query=51.629917,11.839722',
   song:'cancao.mp3'
 };
@@ -330,7 +333,7 @@ let AC;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
 let MUS=null,QMUS=null,musSrc=null,musGain=null,muted=false,wantMusic=false,qSrc=null;
 (async()=>{try{const r=await fetch(CFG.music);const buf=await AC.decodeAudioData(await r.arrayBuffer());const d=buf.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.01)i++;MUS={buf,ls:i/buf.sampleRate};if(wantMusic)playMusic()}catch(e){}
   try{const buf=await AC.decodeAudioData(await (await fetch(CFG.quizMusic)).arrayBuffer()),d=buf.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.01)i++;QMUS={buf,ls:i/buf.sampleRate};if(scene==='quiz')playQuiz()}catch(e){}})();
-function playMusic(){wantMusic=true;if(muted||musSrc||!AC)return;AC.resume&&AC.resume();if(!MUS)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=MUS.buf;s.loop=true;s.loopStart=MUS.ls;s.loopEnd=Math.min(MUS.buf.duration,MUS.ls+CFG.loop);g.gain.value=.5;s.connect(g).connect(AC.destination);s.start(0,MUS.ls);musSrc=s;musGain=g}
+function playMusic(){wantMusic=true;if(muted||musSrc||!AC)return;AC.resume&&AC.resume();if(!MUS)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=MUS.buf;s.loop=true;s.loopStart=MUS.ls+(CFG.loopA||0);s.loopEnd=Math.min(MUS.buf.duration,MUS.ls+(CFG.loopA||0)+CFG.loop);g.gain.value=.5;s.connect(g).connect(AC.destination);s.start(0,MUS.ls);musSrc=s;musGain=g}
 function playQuiz(){if(qSrc||muted||!AC||!QMUS)return;AC.resume&&AC.resume();const s=AC.createBufferSource(),g=AC.createGain();s.buffer=QMUS.buf;s.loop=true;s.loopStart=QMUS.ls;s.loopEnd=Math.min(QMUS.buf.duration,QMUS.ls+CFG.quizLoop);g.gain.value=.25;s.connect(g).connect(AC.destination);s.start(AC.currentTime+.2,QMUS.ls);qSrc={s,g}}
 function stopQuiz(){if(!qSrc)return;const{s,g}=qSrc;qSrc=null;try{g.gain.setTargetAtTime(0,AC.currentTime,.12)}catch(e){}setTimeout(()=>{try{s.stop()}catch(e){}},800)}
 function stopMusic(){wantMusic=false;if(!musSrc)return;const s=musSrc,g=musGain;musSrc=null;try{g.gain.setTargetAtTime(0,AC.currentTime,.12)}catch(e){}setTimeout(()=>{try{s.stop()}catch(e){}},800)}
@@ -349,7 +352,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function renderUI(){
   let h='';
   if(scene==='boot')h=`<button class="tapall" data-boot aria-label="Abrir o presente"></button>`;
-  else if(scene==='title')h=`${muteBtn()}<div class="sc" style="padding-top:10cqw"><div class="ttl">A CAÇA AO<br>TESOURO<br><span class="gold">DA JÚLIA</span></div><div class="sub">NATAL 2026</div><div class="spacer"></div><button class="btn blink" data-go="quiz">COMEÇAR</button></div>`;
+  else if(scene==='title')h=`${muteBtn()}<div class="sc" style="padding-top:10cqw"><div class="ttl">A CAÇA AO<br>TESOURO<br><span class="gold">DA JÚLIA</span></div><div class="sub">NATAL 2026</div><div class="spacer"></div><button class="btn" id="startBtn" data-go="quiz" disabled>COMEÇAR</button></div>`;
   else if(scene==='quiz'&&Q.won)h=`<div class="sc center"><div class="show">QUEM QUER SER<br>MILIONÁRIA?</div><div class="ttl">VOCÊ GANHOU<br><span class="gold">1 MILHÃO<br>DE BEIJOS!</span></div><div class="txt c">Mas o tesouro de verdade ainda está escondido...</div><button class="btn" data-go="map">VER O MAPA</button></div>`;
   else if(scene==='quiz'){const q=CFG.quiz[Q.i];
     h=`<div class="sc"><div class="qtop"><div class="show">QUEM QUER SER<br>MILIONÁRIA?</div>${muteBtn('inl')}</div><div class="qh"><span>PERGUNTA ${Q.i+1}/5</span><span class="gold">${CFG.prizes[Q.i]} BEIJOS</span></div>
@@ -399,7 +402,8 @@ ui.addEventListener('click',e=>{const sk=e.target.closest('[data-seek]');if(sk){
   else if(b.dataset.k)key(b.dataset.k);
   else if(b.dataset.act==='retry'){newRun();renderUI()}});
 
-function go(s){scene=s;conf=[];if(s!=='song')SONG.pause();s==='title'?playMusic():stopMusic();if(s!=='quiz')stopQuiz();
+let startT;
+function go(s){scene=s;conf=[];clearTimeout(startT);if(s==='title')startT=setTimeout(()=>{const b=document.getElementById('startBtn');if(b){b.disabled=false;b.classList.add('blink')}},CFG.startDelay*1000);if(s!=='song')SONG.pause();s==='title'?playMusic():stopMusic();if(s!=='quiz')stopQuiz();
   if(s==='quiz')Object.assign(Q,{i:0,busy:0,used:0,won:0});
   if(s==='song'){songStep=0;code=''}
   if(s==='run'||s==='runintro')newRun();
