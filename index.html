@@ -188,6 +188,11 @@ const confetti=n=>{for(let i=0;i<n;i++)conf.push({x:Math.random()*W,y:-Math.rand
 function drawTitle(t){
   grad('#0a0820','#2e2460',0,260);
   stars(t,200);circle(146,40,11,'#f4ecc8');B(140,36,3,3,'#ddd3a8');B(149,44,4,3,'#ddd3a8');
+  {const tx=150;for(let y=132;y<252;y++){const w=Math.round(2+(y-132)/60);B(tx-w,y,w*2,1,'#24224a');B(tx-w,y,1,1,'#34325e')}
+   B(tx-5,244,10,8,'#24224a');circle(tx,122,10,'#1a1838');circle(tx,122,9,'#2e2c58');circle(tx-3,119,3,'#3c3a6c');
+   for(let x=-8;x<=8;x+=2)if((x+Math.floor(t*1.5))%4)B(tx+x,122,1,1,'#ffd36a');B(tx-5,133,10,2,'#2e2c58');
+   B(tx-1,104,3,9,'#2e2c58');for(let y=80;y<104;y+=4)B(tx-1,y,2,4,(y/4)%2?'#d8d8e8':'#c8303a');B(tx,74,1,6,'#9a9ab8');
+   if(Math.floor(t*1.2)%2===0)B(tx-1,72,3,3,'#ff3a3a');B(tx,73,1,1,'#ffb0b0')}
   for(let x=0,i=0;x<W;i++){const w=18+hash(i,5)%16,h=14+hash(i,6)%26;B(x,248-h,w,h+20,'#0a0918');if(hash(i,7)%3)B(x+4,250-h+6,3,4,'#ffd36a');if(hash(i,8)%2)B(x+w-8,250-h+12,3,4,'#ffd36a');x+=w}
   B(0,258,W,62,'#dfe8f6');for(let x=0;x<W;x+=6)B(x,256+(hash(x,9)%3),6,3,'#ffffff');
   for(let i=0;i<4;i++){const top=188+i*12,bw=12+i*8;for(let r=0;r<16;r++){const w=Math.max(2,Math.round(bw*r/16));B(26-w/2,top+r,w,1,r%5===4?'#1a5a30':'#226e3c')}}
