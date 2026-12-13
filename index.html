@@ -131,7 +131,7 @@ function julia(win,step,blink,o={}){
     for(let y=15;y<19;y++)for(let x=7;x<15;x++)P(x,y,'rbv'[(x+y*2)%3]);
     leg(8,lu,'j','j','z');leg(12,ru,'j','j','z');
   }
-  s.rows(7,7,['ssssssss','ssssssss','shhsshhs',blink?'ssSssSss':'ssessess','sfssssfs','sssSsgss','ssmssmss','sSsmmsSs','.SssssS.']);
+  s.rows(7,7,o.sad?['ssssssss','ssssssss','sshsshss','ssessess','sfssssfs','sssSsgss','ssssssss','ssmmmmss','.mSssSm.']:['ssssssss','ssssssss','shhsshhs',blink?'ssSssSss':'ssessess','sfssssfs','sssSsgss','ssmssmss','sSsmmsSs','.SssssS.']);
   const cs=[];
   for(let d=0;d<360;d+=22){const r=d*Math.PI/180;if(Math.sin(r)<.45)cs.push([10.5+7.8*Math.cos(r),9+6.6*Math.sin(r)])}
   for(let y=3;y<=12;y+=2.6)for(let x=3.5;x<=17.5;x+=2.8)cs.push([x+(Math.round(y/2.6)%2?1.4:0),y]);
@@ -158,7 +158,19 @@ function jon(step,blink,o={}){
   leanHead(s,o.lean||0,16);
   return s.outline().cv();
 }
-const JS={sum:[0,1,2].map(i=>julia(0,i,0)),sumBlink:julia(0,0,1),win:julia(1,0,0),winBlink:julia(1,0,1),
+function man(step){
+  const s=spr(22,35),P=(x,y,c)=>s.set(x,y,c),R=(x0,y0,w,h,c)=>{for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)P(x,y,c)};
+  const lu=step===1?1:0,ru=step===2?1:0,sk='#c08458',sd='#a06a44';
+  for(let y=2;y<11;y++)for(let x=4;x<18;x++){const dx=x-10.5,dy=y-8;if(dx*dx/30+dy*dy/34<1)P(x,y,'#1a1412')}
+  R(9,16,4,1,sd);R(7,17,8,8,'#2f6fb8');R(14,17,1,8,'#24589a');R(8,17,1,1,sk);R(13,17,1,1,sk);R(9,17,4,1,sk);
+  R(6,17,1,6-lu,sk);R(15,17,1,6-ru,sk);R(7,24,8,4,'#d8452a');R(7,25,8,1,'#f2c440');R(10,27,2,1,null);
+  for(const[x,up]of[[8,lu],[12,ru]]){const sx=x<10?x-1:x;R(x,28,2,4-up,sk);R(sx,32-up,3,1,'#2a1a14');R(sx,33-up,3,1,'#5a3a22')}
+  s.rows(7,8,['ssssssss','shhsshhs','ssessess','ssssssss','sssSSsss','ssssssss','ssssmsss','.SssssS.'].map(r=>r.replace(/s/g,'1').replace(/S/g,'2').replace(/h/g,'k')));
+  P(6,10,'1');P(15,10,'1');P(6,11,'1');P(15,11,'1');
+  return s.outline().cv();
+}
+const MAN=[man(1),man(2)];
+const JS={sad:julia(0,0,0,{sad:1}),sum:[0,1,2].map(i=>julia(0,i,0)),sumBlink:julia(0,0,1),win:julia(1,0,0),winBlink:julia(1,0,1),
   julLean:julia(1,0,1,{lean:1}),julLeanOpen:julia(1,0,0,{lean:1}),jonWalk:[jon(1,0),jon(2,0)],jonStand:jon(0,0),jonBlink:jon(0,1),jonLean:jon(0,1,{lean:-1}),jonHug:jon(0,1,{lean:-1,hug:1}),jonHugOpen:jon(0,0,{lean:-1,hug:1})};
 
 function blob(w,h,cs,cols){const s=spr(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let d=9;for(const[a,b]of cs)d=Math.min(d,Math.hypot(x-a,y-b));if(d<=2.4)s.set(x,y,d<.8?cols[0]:d<1.6?cols[1]:cols[2])}return s.outline().cv()}
@@ -338,7 +350,7 @@ function upd(dt){
     if(Math.abs(o.x-R.px)<hb[0]+5&&fb>o.y-hb[1]&&fb-9<o.y){
       if(o.ty==='roll'){o.hit=1;R.rolls++;R.pops.push({s:'+1',x:o.x,y:o.y-14,t:.8,c:'#ffffff'});beep([880,1320],'square',.06,.04)}
       else if(!R.inv){if(o.ty==='poop'){o.hit=1;R.shake=.25}R.hearts--;R.inv=1.3;R.pops.push({s:o.ty==='poop'?'ECA!':'AI!',x:R.px,y:fb-46,t:.9,c:'#ffcf3a'});beep([150,100,70],'sawtooth',.09,.07);
-        if(R.hearts<=0){R.over=1;renderUI()}}}}
+        if(R.hearts<=0){R.over=1;const c=pc(fb),sd=R.px<c?-1:1;R.ko={st:performance.now(),sx:R.px,bx:Math.max(24,Math.min(156,c+sd*30)),mx:Math.max(20,Math.min(160,c-sd*12)),ps:[],nx:0};beep([392,330,262,196],'triangle',.16,.05)}}}}
   R.pops.forEach(p=>{p.t-=dt;p.y-=20*dt});R.pops=R.pops.filter(p=>p.t>0);
   if(fb>=FIN-2&&!R.done){R.done=1;beep([523,659,784,1046,1318],'square',.1);setTimeout(()=>go('end'),700)}
 }
@@ -352,14 +364,34 @@ function drawRun(t,dt){
     else if(o.ty==='poop'&&o.hit){B(o.x-7,sy-3,14,3,'#5e3a1c');B(o.x-5,sy-4,10,2,'#8b5a2b')}
     else{const sp=SP[o.ty];D(sp,o.x-sp.width/2,sy-sp.height);if(o.ty==='poop'){B(o.x+Math.cos(t*9+o.x)*6,sy-13+Math.sin(t*11+o.y)*2,1,1,'#111');B(o.x+Math.cos(t*7+o.y)*5,sy-15+Math.sin(t*8)*2,1,1,'#111')}}}})}
   if(FIN-cam<H+60)items.push({y:FIN,f:()=>hut(90,FIN-cam)});
-  const fb=cam+PY+34;items.push({y:fb,f:()=>{if(R.inv>0&&Math.floor(t*12)%2)return;D(R.done?JS.sum[0]:JS.sum[1+Math.floor(t*8)%2],R.px-11,PY)}});
+  const fb=cam+PY+34;items.push({y:fb,f:()=>{if(R.ko)return;if(R.inv>0&&Math.floor(t*12)%2)return;D(R.done?JS.sum[0]:JS.sum[1+Math.floor(t*8)%2],R.px-11,PY)}});
   items.sort((a,b)=>a.y-b.y).forEach(i=>i.f());
   R.pops.forEach(p=>T(p.s,p.x,p.y-cam,p.c,'center'));
+  if(R.ko)drawKO(t,dt);
   X.restore();
   B(0,0,W,24,'rgba(20,10,30,.6)');
   for(let i=0;i<3;i++)D(i<R.hearts?HEART:HEART0,3+i*10,2);
   D(SP.roll,128,2);T(String(R.rolls),142,4,'#fff');
   B(36,16,110,3,'#2a1a14');B(37,17,108,1,'#7fe0d2');const pr=Math.min(1,cam/(FIN-PY-34));B(34+pr*108,13,4,4,'#7a3c1e');B(35+pr*108,15,2,2,'#f4c8a6');T('WC',150,13,'#fff');
+}
+function drawKO(t,dt){
+  const k=R.ko,lt=(performance.now()-k.st)/1000,bx=k.bx;
+  R.pops.forEach(p=>p.t-=dt);R.pops=R.pops.filter(p=>p.t>0);
+  let jx=bx,off=4,js2=JS.sad,manY=null;
+  if(lt<1){const u=lt;jx=k.sx+(bx-k.sx)*u;off=0;js2=JS.sum[1+Math.floor(t*8)%2]}
+  else if(lt<1.4){off=Math.round((lt-1)/.4*4)}
+  if(lt>=2.6&&lt<5.6){manY=-40+(lt-2.6)/3*400;if(manY>-36&&manY<150)off=9}
+  D(js2,jx-11,PY+off);
+  const bsh=SP.bush;X.drawImage(bsh,Math.round(bx-20),116,40,30);
+  if(lt>=1.2){
+    if(lt>k.nx&&!(manY!==null&&off===9)&&lt<6){k.nx=lt+.35;k.ps.push({s:'#@%!*&'[Math.floor(Math.random()*6)],x:bx+(Math.random()-.5)*14,y:PY+off-6,l:1,c:Math.random()<.5?'#ff5a5a':'#2a1a14'})}
+    if(off<9){circle(bx-3,PY+off-12,4,'#5a5a6a');circle(bx+3,PY+off-13,5,'#6a6a7a');circle(bx+8,PY+off-11,3,'#5a5a6a');if(Math.floor(t*4)%3===0){B(bx+1,PY+off-8,1,3,'#ffd23a');B(bx,PY+off-5,1,2,'#ffd23a')}}
+  }
+  k.ps.forEach(p=>{p.l-=dt;p.y-=18*dt;T(p.s,p.x,p.y,p.c,'center',null)});k.ps=k.ps.filter(p=>p.l>0);
+  if(manY!==null){const st=Math.floor(t*6)%2;D(MAN[st],k.mx-11,manY);if(off===9)T('!',bx,PY-6+Math.round(Math.sin(t*20)),'#ffd23a','center');
+    const u=(t*.8)%1;B(k.mx+8,manY+10-u*10,1,4,'#ffffff');B(k.mx+6,manY+13-u*10,3,2,'#ffffff');if(!k.wh){k.wh=1;beep([1568,1760,1976,1760,1568],'sine',.11,.025)}}
+  if(lt>=5.6&&lt<7){B(bx+7,PY+off+2,2,3,'#7fd0ff');B(bx+7,PY+off+1,1,1,'#7fd0ff')}
+  if(lt>=6.4&&!R.koDone){R.koDone=1;renderUI()}
 }
 function drawIntro(t){ground(0,t);const it=[];decoItems(0,it,t);it.push({y:PY+34,f:()=>D((t%3)<.14?JS.sumBlink:JS.sum[0],79,PY)});it.sort((a,b)=>a.y-b.y).forEach(i=>i.f())}
 function drawEnd(t){
@@ -421,7 +453,7 @@ function renderUI(){
     <div class="txt">Morro de São Paulo, lá em cima no farol. O sol se pondo, tudo lindo... e bate aquela vontade.</div>
     <div class="txt">Desça a escadaria até o banheiro sem pisar nos cocôs. Pegue os rolos de papel no caminho.</div>
     <div class="txt dim">Arraste o dedo pros lados (ou use as setas).</div><button class="btn" data-go="run">CORRER!</button></div></div>`;
-  else if(scene==='run'&&R&&R.over)h=`<div class="sc center"><div class="card"><div class="ttl sm">ECA!<br>CHEGA DE COCÔ</div><div class="txt c">Você pegou ${R.rolls} ${R.rolls===1?'rolo':'rolos'} de papel. Mas a vontade continua...</div><button class="btn" data-act="retry">TENTAR DE NOVO</button></div></div>`;
+  else if(scene==='run'&&R&&R.over&&R.koDone)h=`<div class="sc"><div class="spacer"></div><div class="card"><div class="ttl sm">OPS!<br>NÃO DEU TEMPO...</div><div class="txt c">A Júlia teve que se esconder atrás da moita. E ainda passou um cara... por pouco ele não viu!</div><button class="btn" data-act="retry">TENTAR DE NOVO</button></div></div>`;
   else if(scene==='end')h=`<div class="sc"><div class="ttl">UFA!!!</div><div class="txt c">Você chegou no banheiro a tempo.</div><div class="spacer"></div>
     <div class="card"><div class="txt c">Seu prêmio: <span class="gold">uma Coca-Cola geladinha!</span></div><div class="txt c dim">Rolos de papel: ${R?R.rolls:0}</div><button class="btn" data-go="love">CONTINUAR</button></div></div>`;
   else if(scene==='love')h=`${muteBtn()}<div class="sc" style="padding-top:9cqw"><div class="ttl late" id="lv1"><span class="gold">FELIZ NATAL</span></div><div class="ttl late" id="lv2" style="color:#ff8fb0">Te amo!</div><div class="spacer"></div><button class="btn late" id="lv3" data-act="again">JOGAR DE NOVO</button></div>`;
