@@ -72,7 +72,8 @@ const STEPS=[
   {real:1,t:'A preguiça na árvore',d:'Pendurada num galho, com um QR code que abre a tela da canção (endereço terminado em #cancao).'},
   {h:'cancao',s:['song'],t:'A canção',d:'Ela toca a música no player e canta com a mãe. Se a mãe aprovar, dá o código que libera a próxima fase.'},
   {h:'corrida',s:['runintro','run'],t:'Corrida em Morro',d:'Do farol, no pôr do sol, escadaria abaixo pelo mato, desviando dos cocôs e pegando rolos de papel.'},
-  {h:'final',s:['end'],t:'O banheiro',d:'Chegou a tempo! O prêmio é uma Coca-Cola gelada.'}];
+  {h:'final',s:['end'],t:'O banheiro',d:'Chegou a tempo! O prêmio é uma Coca-Cola gelada.'},
+  {h:'fim',s:['love'],t:'Feliz Natal',d:'Na noite de Berlim, o Jonathan chega, dá um beijinho na Júlia, saem coraçõezinhos e os dois ficam abraçados, com "Feliz Navidad" em 8-bit. "Jogar de novo" volta pro presente.'}];
 const el=document.getElementById('steps'),fr=document.getElementById('game');
 el.innerHTML=STEPS.map((s,i)=>`<li class="${s.real?'real':''}"><span class="n">${i+1}</span>${s.real?`<div><b>${s.t}<span class="tag">na vida real</span></b><small>${s.d}</small></div>`:`<button class="go" data-h="${s.h}"><b>${s.t}</b><small>${s.d}</small></button>`}</li>`).join('');
 el.addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;
