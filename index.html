@@ -15,7 +15,7 @@
    COLOUR and TYPE: noite de neve, pôr do sol de Morro; Press Start 2P + Pixelify Sans
    LAYOUT: tela cheia no celular; no computador, centralizado em 9:16 */
 :root{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:#07061a;color:#fff;font:17px/1.5 "Pixelify Sans",system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -25,7 +25,8 @@ body{margin:0;background:#07061a;color:#fff;font:17px/1.5 "Pixelify Sans",system
 
 <style>
 .screen{position:relative;width:min(100vw,calc(100dvh * 9 / 16));aspect-ratio:9/16;overflow:hidden;background:#000;container-type:inline-size;touch-action:none;user-select:none;-webkit-user-select:none}
-#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.screen,.screen *{-webkit-touch-callout:none}
 #ui{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none;color:#fff;font-family:"Press Start 2P",monospace}
 #ui button,#ui a{pointer-events:auto}
 .sc{flex:1;display:flex;flex-direction:column;gap:2.6cqw;padding:5cqw}
@@ -562,7 +563,7 @@ function go(s){scene=s;conf=[];if(s!=='song'){EGG.pause();SL.taps=[]}clearTimeou
 
 const toX=e=>{const r=screenEl.getBoundingClientRect();return (e.clientX-r.left)/r.width*W};
 const onSloth=e=>{const r=screenEl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;return scene==='song'&&e.target===C&&x>30&&x<110&&y>36&&y<112};
-screenEl.addEventListener('pointerdown',e=>{if(!onSloth(e))return;const now=performance.now();SL.pop=now;beep([880+SL.taps.length*120],'square',.05,.03);
+screenEl.addEventListener('pointerdown',e=>{if(!onSloth(e))return;e.preventDefault();const now=performance.now();SL.pop=now;beep([880+SL.taps.length*120],'square',.05,.03);
   SL.taps=SL.taps.filter(v=>now-v<700*(SL.taps.length+1)&&now-v<3000);if(SL.taps.length&&now-SL.taps[SL.taps.length-1]>650)SL.taps=[];SL.taps.push(now);
   if(SL.taps.length>=6){SL.taps=[];SL.egg=now;SONG.pause();EGG.currentTime=0;EGG.play().catch(()=>{});confetti(50)}});
 screenEl.addEventListener('pointermove',e=>{screenEl.style.cursor=onSloth(e)?'pointer':''});
