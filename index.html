@@ -182,7 +182,7 @@ function man(step){
   return s.outline().cv();
 }
 const MAN=[man(1),man(2)];
-const JS={jonS:jon(0,0,{summer:1}),jonSB:jon(0,1,{summer:1}),sad:julia(0,0,0,{sad:1}),sum:[0,1,2].map(i=>julia(0,i,0)),sumBlink:julia(0,0,1),win:julia(1,0,0),winBlink:julia(1,0,1),
+const JS={runSad:[julia(0,1,0,{sad:1}),julia(0,2,0,{sad:1})],jonS:jon(0,0,{summer:1}),jonSB:jon(0,1,{summer:1}),sad:julia(0,0,0,{sad:1}),sum:[0,1,2].map(i=>julia(0,i,0)),sumBlink:julia(0,0,1),win:julia(1,0,0),winBlink:julia(1,0,1),
   julLean:julia(1,0,1,{lean:1}),julLeanOpen:julia(1,0,0,{lean:1}),jonWalk:[jon(1,0),jon(2,0)],jonStand:jon(0,0),jonBlink:jon(0,1),jonLean:jon(0,1,{lean:-1}),jonHug:jon(0,1,{lean:-1,hug:1}),jonHugOpen:jon(0,0,{lean:-1,hug:1})};
 
 function blob(w,h,cs,cols){const s=spr(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let d=9;for(const[a,b]of cs)d=Math.min(d,Math.hypot(x-a,y-b));if(d<=2.4)s.set(x,y,d<.8?cols[0]:d<1.6?cols[1]:cols[2])}return s.outline().cv()}
@@ -387,7 +387,7 @@ function drawRun(t,dt){
     else if(o.ty==='poop'&&o.hit){B(o.x-7,sy-3,14,3,'#5e3a1c');B(o.x-5,sy-4,10,2,'#8b5a2b')}
     else{const sp=SP[o.ty];D(sp,o.x-sp.width/2,sy-sp.height);if(o.ty==='poop'){B(o.x+Math.cos(t*9+o.x)*6,sy-13+Math.sin(t*11+o.y)*2,1,1,'#111');B(o.x+Math.cos(t*7+o.y)*5,sy-15+Math.sin(t*8)*2,1,1,'#111')}}}})}
   if(FIN-cam<H+60)items.push({y:FIN,f:()=>hut(90,FIN-cam)});
-  const fb=cam+PY+34;items.push({y:fb,f:()=>{if(R.ko)return;if(R.inv>0&&Math.floor(t*12)%2)return;D(R.done?JS.sum[0]:JS.sum[1+Math.floor(t*8)%2],R.px-11,PY)}});
+  const fb=cam+PY+34;items.push({y:fb,f:()=>{if(R.ko)return;if(R.inv>0&&Math.floor(t*12)%2)return;D(R.done?JS.sum[0]:JS.runSad[Math.floor(t*8)%2],R.px-11,PY)}});
   items.sort((a,b)=>a.y-b.y).forEach(i=>i.f());
   R.pops.forEach(p=>T(p.s,p.x,p.y-cam,p.c,'center'));
   if(R.ko)drawKO(t,dt);
@@ -402,7 +402,7 @@ function drawKO(t,dt){
   const k=R.ko,lt=(performance.now()-k.st)/1000,bx=k.bx;
   R.pops.forEach(p=>p.t-=dt);R.pops=R.pops.filter(p=>p.t>0);
   let jx=bx,off=4,js2=JS.sad,manY=null;
-  if(lt<1){const u=lt;jx=k.sx+(bx-k.sx)*u;off=0;js2=JS.sum[1+Math.floor(t*8)%2]}
+  if(lt<1){const u=lt;jx=k.sx+(bx-k.sx)*u;off=0;js2=JS.runSad[Math.floor(t*8)%2]}
   else if(lt<1.4){off=Math.round((lt-1)/.4*4)}
   if(lt>=2.6&&lt<5.6){manY=-40+(lt-2.6)/3*400;if(manY>-36&&manY<150)off=9}
   D(js2,jx-11,PY+off);
