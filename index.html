@@ -278,6 +278,8 @@ function drawMap(t){
   for(let y=0;y<H;y+=4)for(let x=0;x<W;x+=4){const h=hash(x,y+999);if(h%9===0)B(x,y,4,4,'#e0c487');else if(h%31===0)B(x,y,4,4,'#f3e2b6')}
   for(let x=0;x<W;x+=4){B(x,0,4,2+hash(x,1)%4,'#3a2414');const b=2+hash(x,2)%4;B(x,H-b,4,b,'#3a2414')}
   for(let y=0;y<H;y+=4){B(0,y,2+hash(3,y)%4,4,'#3a2414');const b=2+hash(4,y)%4;B(W-b,y,b,4,'#3a2414')}
+  const slot=document.getElementById('mapslot');let dy=0;if(slot){const r=slot.getBoundingClientRect(),sr=screenEl.getBoundingClientRect();dy=Math.round((r.top-sr.top)/sr.height*H)-88}
+  X.save();X.translate(0,dy);
   const L=12,T0=92,R0=166,BT=228;
   for(let x=L;x<=R0;x+=5){B(x,T0,3,1,'#7a5434');B(x,BT,3,1,'#7a5434')}
   for(let y=T0;y<=BT;y+=5){B(L,y,1,3,'#7a5434');B(R0,y,1,3,'#7a5434')}
@@ -289,6 +291,7 @@ function drawMap(t){
   for(let i=0;i<=26;i++){if(i%2)continue;const u=i/26,x=(1-u)**2*43+2*(1-u)*u*64+u*u*130,y=(1-u)**2*140+2*(1-u)*u*214+u*u*208;B(x,y,2,2,'#b0402e')}
   if(Math.floor(t*3)%2===0)for(let i=-4;i<=4;i++){B(130+i,208+i,2,2,'#d22b2b');B(130+i,208-i,2,2,'#d22b2b')}
   B(154,104,1,12,'#3a2414');B(149,109,11,1,'#3a2414');B(153,100,3,3,'#d22b2b');T('N',151,90,'#3a2414','left',null);
+  X.restore();
 }
 function drawSong(t){
   grad('#0c0c2a','#2a2c62',0,H);stars(t);
@@ -499,7 +502,7 @@ function renderUI(){
     <div class="as">${q.a.map((a,j)=>`<button class="hx ans" data-a="${j}"><span class="in"><b>${'ABCD'[j]}:</b>${esc(a)}</span></button>`).join('')}</div>
     <div class="msg"></div>
     <div class="lifes"><button class="life" data-l="half" ${Q.used?'disabled':''}>50:50</button><button class="life" data-l="call">LIGAR PRO JONATHAN</button></div></div>`}
-  else if(scene==='map')h=`<div class="sc ink"><div class="ttl sm">FASE 2<br>O MAPA</div><div class="txt c">Procure quem passa o dia inteiro dormindo.</div><div class="spacer"></div>
+  else if(scene==='map')h=`<div class="sc ink" style="justify-content:center"><div class="ttl sm">FASE 2<br>O MAPA</div><div class="txt c">Procure quem passa o dia inteiro dormindo.</div><div id="mapslot" style="flex:0 0 80cqw"></div>
     <a class="btn" href="${CFG.mapUrl}" target="_blank" rel="noopener">ABRIR LOCALIZAÇÃO</a><div class="txt c">Quando encontrar, escaneie o QR code com a câmera do celular.</div></div>`;
   else if(scene==='song'&&!songStep)h=`<div class="sc"><div style="flex:0 0 60cqw"></div><div class="ttl sm">MISSÃO:<br>SOLTE A VOZ</div>
     <ol class="steps txt"><li>Toque a música.</li><li>Cante com sua mãe.</li><li>Se ela aprovar, você ganha o código para a próxima etapa.</li></ol><div class="spacer"></div>
