@@ -98,8 +98,9 @@ const CFG={
     {q:'Em que cidade fica a rua "Am Enzweihinger Tor"?',a:['Bietigheim','Vaihingen','Oberriexingen','Kleinglattbach'],c:1,h:'Enzweihingen é um bairro dessa cidade... a do castelo Kaltenstein.'},
     {q:'Quantos carros seu pai já teve até hoje?',a:['6','7','8','9'],c:2,h:'Contei nos dedos de uma mão... e ainda precisei de mais três.'},
     {q:'Em qual destes países seus pais ainda não estiveram?',a:['Mianmar','Camboja','Laos','Vietnã'],c:0,h:'Rodaram a Indochina toda. Só faltou o país que antes se chamava Birmânia.'},
-    {q:'Em qual estado fica a praia que seu namorado mais foi na infância?',a:['Espírito Santo','São Paulo','Bahia','Rio de Janeiro'],c:0,h:'Terra da moqueca capixaba! E não confunde com a baiana, hein.'}],
-  prizes:['100','1.000','10.000','100.000','1 MILHÃO DE'],
+    {q:'Em qual estado fica a praia que seu namorado mais foi na infância?',a:['Espírito Santo','São Paulo','Bahia','Rio de Janeiro'],c:0,h:'Terra da moqueca capixaba! E não confunde com a baiana, hein.'},
+    {q:'Onde você e a Jella se viram pela primeira vez?',a:['No karaokê do Mauerpark','Na plataforma do S-Bahn em Ostkreuz','Na escada da Alice Salomon Hochschule','Na fila do Berghain'],c:2,h:'Foi no lindo Hellersdorf... e teve uns degraus.'}],
+  prizes:['100','1.000','10.000','100.000','500.000','1 MILHÃO DE'],
   code:'2512',
   music:'musica2.mp3',loopA:12.9598,loop:14.7693,startDelay:5,
   // Let It Snow: music:'musica.mp3',loopA:0,loop:14.222,
@@ -492,7 +493,7 @@ function renderUI(){
   else if(scene==='title')h=`${muteBtn()}<div class="sc" style="padding-top:10cqw"><div class="ttl">A CAÇA AO<br>TESOURO<br><span class="gold">DA JÚLIA</span></div><div class="sub">NATAL 2026</div><div class="spacer"></div><button class="btn" id="startBtn" data-go="quiz" disabled>COMEÇAR</button></div>`;
   else if(scene==='quiz'&&Q.won)h=`<div class="sc center"><div class="show">QUEM QUER SER<br>MILIONÁRIA?</div><div class="ttl">VOCÊ GANHOU<br><span class="gold">1 MILHÃO<br>DE BEIJOS!</span></div><div class="txt c">Mas o tesouro de verdade ainda está escondido...</div><button class="btn" data-go="map">VER O MAPA</button></div>`;
   else if(scene==='quiz'){const q=CFG.quiz[Q.i];
-    h=`<div class="sc"><div class="qtop"><div class="show">QUEM QUER SER<br>MILIONÁRIA?</div>${muteBtn('inl')}</div><div class="qh"><span>PERGUNTA ${Q.i+1}/5</span><span class="gold">${CFG.prizes[Q.i]} BEIJOS</span></div>
+    h=`<div class="sc"><div class="qtop"><div class="show">QUEM QUER SER<br>MILIONÁRIA?</div>${muteBtn('inl')}</div><div class="qh"><span>PERGUNTA ${Q.i+1}/${CFG.quiz.length}</span><span class="gold">${CFG.prizes[Q.i]} BEIJOS</span></div>
     <div class="lad">${CFG.prizes.map((p,j)=>`<i class="${j<Q.i?'done':j===Q.i?'cur':''}"></i>`).join('')}</div>
     <div class="hx q"><span class="in">${esc(q.q)}</span></div>
     <div class="as">${q.a.map((a,j)=>`<button class="hx ans" data-a="${j}"><span class="in"><b>${'ABCD'[j]}:</b>${esc(a)}</span></button>`).join('')}</div>
