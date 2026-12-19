@@ -490,7 +490,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function renderUI(){
   let h='';
   if(scene==='boot')h=`<button class="tapall" data-boot aria-label="Abrir o presente"></button>`;
-  else if(scene==='title')h=`${muteBtn()}<div class="sc" style="padding-top:10cqw"><div class="ttl">A CAÇA AO<br>TESOURO<br><span class="gold">DA JÚLIA</span></div><div class="sub">NATAL 2026</div><div class="spacer"></div><button class="btn" id="startBtn" data-go="quiz" disabled>COMEÇAR</button></div>`;
+  else if(scene==='title')h=`${muteBtn()}<div class="sc" style="padding-top:10cqw"><div class="ttl">CAÇA AO<br>TESOURO<br><span class="gold">DE NATAL</span></div><div class="sub">2026</div><div class="spacer"></div><button class="btn" id="startBtn" data-go="quiz" disabled>COMEÇAR</button></div>`;
   else if(scene==='quiz'&&Q.won)h=`<div class="sc center"><div class="show">QUEM QUER SER MILIONÁRIA?</div><div class="ttl">VOCÊ GANHOU<br><span class="gold">1 MILHÃO<br>DE BEIJOS!</span></div><div class="txt c">Mas o tesouro de verdade ainda está escondido...</div><button class="btn" data-go="map">VER O MAPA</button></div>`;
   else if(scene==='quiz'){const q=CFG.quiz[Q.i];
     h=`<div class="sc"><div class="qtop"><div class="show">QUEM QUER SER MILIONÁRIA?</div>${muteBtn('inl')}</div><div class="qh"><span>PERGUNTA ${Q.i+1}/${CFG.quiz.length}</span><span class="gold">${CFG.prizes[Q.i]} BEIJOS</span></div>
