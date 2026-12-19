@@ -499,7 +499,7 @@ function renderUI(){
     <div class="as">${q.a.map((a,j)=>`<button class="hx ans" data-a="${j}"><span class="in"><b>${'ABCD'[j]}:</b>${esc(a)}</span></button>`).join('')}</div>
     <div class="msg"></div>
     <div class="lifes"><button class="life" data-l="half" ${Q.used?'disabled':''}>50:50</button><button class="life" data-l="call">LIGAR PRO JONATHAN</button></div></div>`}
-  else if(scene==='map')h=`<div class="sc ink"><div class="ttl sm">FASE 2<br>O MAPA</div><div class="txt c">A próxima pista está pendurada numa árvore. Procure quem passa o dia inteiro dormindo.</div><div class="spacer"></div>
+  else if(scene==='map')h=`<div class="sc ink"><div class="ttl sm">FASE 2<br>O MAPA</div><div class="txt c">Procure quem passa o dia inteiro dormindo.</div><div class="spacer"></div>
     <a class="btn" href="${CFG.mapUrl}" target="_blank" rel="noopener">ABRIR LOCALIZAÇÃO</a><div class="txt c">Quando encontrar, escaneie o QR code com a câmera do celular.</div></div>`;
   else if(scene==='song'&&!songStep)h=`<div class="sc"><div style="flex:0 0 60cqw"></div><div class="ttl sm">MISSÃO:<br>SOLTE A VOZ</div>
     <ol class="steps txt"><li>Toque a música.</li><li>Cante com sua mãe.</li><li>Se ela aprovar, você ganha o código para a próxima etapa.</li></ol><div class="spacer"></div>
